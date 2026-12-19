@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planejador de Estudos</title>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Planejador de Estudos</h1>
+      <p>Organize suas matérias e acompanhe seu progresso um dia de cada vez.</p>
+    </header>
+
+    <section aria-labelledby="nova-tarefa">
+      <h2 id="nova-tarefa">Nova tarefa</h2>
+
+      <form id="form-tarefa">
+        <label for="materia">Matéria</label>
+        <input id="materia" name="materia" type="text" placeholder="Ex.: Programação Web">
+
+        <label for="tarefa">O que você vai estudar?</label>
+        <input id="tarefa" name="tarefa" type="text" placeholder="Ex.: Revisar funções em JavaScript">
+
+        <button type="submit">Adicionar tarefa</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="minhas-tarefas">
+      <h2 id="minhas-tarefas">Minhas tarefas</h2>
+      <p id="mensagem-vazia">Nenhuma tarefa por aqui ainda. Adicione a primeira para começar.</p>
+      <ul id="lista-tarefas"></ul>
+    </section>
+
+    <section aria-labelledby="progresso">
+      <h2 id="progresso">Progresso</h2>
+      <p id="texto-progresso">0 de 0 tarefas concluídas</p>
+    </section>
+  </main>
+</body>
+</html>
