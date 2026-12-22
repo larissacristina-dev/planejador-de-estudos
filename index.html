@@ -29,6 +29,11 @@
 
     <section aria-labelledby="minhas-tarefas">
       <h2 id="minhas-tarefas">Minhas tarefas</h2>
+      <div class="filtros" role="group" aria-label="Filtrar tarefas">
+        <button type="button" class="filtro ativo" data-filtro="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="filtro" data-filtro="pendentes" aria-pressed="false">Pendentes</button>
+        <button type="button" class="filtro" data-filtro="concluidas" aria-pressed="false">Concluídas</button>
+      </div>
       <p id="mensagem-vazia">Nenhuma tarefa por aqui ainda. Adicione a primeira para começar.</p>
       <ul id="lista-tarefas"></ul>
     </section>
@@ -36,6 +41,7 @@
     <section aria-labelledby="progresso">
       <h2 id="progresso">Progresso</h2>
       <p id="texto-progresso" aria-live="polite">0 de 0 tarefas concluídas</p>
+      <div class="barra" role="progressbar" aria-label="Progresso das tarefas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra-progresso"><span id="barra-preenchida"></span></div>
     </section>
   </main>
   <script src="script.js"></script>

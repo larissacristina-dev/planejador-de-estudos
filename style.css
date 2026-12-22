@@ -141,3 +141,19 @@ button:hover {
     transition: none;
   }
 }
+
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filtro{min-height:48px;margin:0;padding:10px 18px;color:var(--texto);background:var(--superficie-clara);border:1px solid var(--borda)}
+.filtro:hover{background:#334155}
+.filtro.ativo{color:var(--destaque-texto);background:var(--destaque);border-color:var(--destaque)}
+.tarefa{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--borda);border-radius:14px;background:var(--superficie-clara)}
+.tarefa[hidden]{display:none}
+.tarefa-texto{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:48px}
+.tarefa-texto input{width:24px;height:24px;min-height:24px;accent-color:var(--destaque);flex:none}
+.tarefa.concluida .tarefa-texto span{text-decoration:line-through;color:var(--texto-suave)}
+.apagar{min-height:48px;margin:0;padding:10px 16px;color:#fecaca;background:transparent;border:1px solid #f87171}
+.apagar:hover{background:#450a0a}
+@media (max-width:560px){.tarefa{align-items:flex-start}.apagar{width:auto}}
+
+.barra{height:12px;margin-top:14px;border-radius:999px;background:var(--superficie-clara);overflow:hidden}
+.barra span{display:block;height:100%;width:0;background:var(--destaque);transition:width .3s ease}
