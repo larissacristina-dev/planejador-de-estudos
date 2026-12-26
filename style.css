@@ -157,3 +157,43 @@ button:hover {
 
 .barra{height:12px;margin-top:14px;border-radius:999px;background:var(--superficie-clara);overflow:hidden}
 .barra span{display:block;height:100%;width:0;background:var(--destaque);transition:width .3s ease}
+
+/* Ajustes para telas pequenas */
+input {
+  font-size: 1rem; /* evita o zoom automático ao tocar no campo no celular */
+}
+
+.tarefa-texto {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 20px 14px 32px;
+  }
+
+  section {
+    padding: 18px;
+  }
+
+  .filtros {
+    gap: 8px;
+  }
+
+  .filtro {
+    flex: 1 1 auto;
+    width: auto;
+    padding: 10px 12px;
+  }
+
+  .tarefa {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+
+  .apagar {
+    margin-left: auto;
+  }
+}

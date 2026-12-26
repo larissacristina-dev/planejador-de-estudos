@@ -23,8 +23,10 @@ function salvar() {
 function atualizar() {
   const itens = [...listaTarefas.children];
   const concluidas = itens.filter(i => i.querySelector("input[type=checkbox]").checked).length;
-  textoProgresso.textContent = `${concluidas} de ${itens.length} tarefas concluídas`;
   const porcentagem = itens.length ? Math.round((concluidas / itens.length) * 100) : 0;
+  textoProgresso.textContent = itens.length
+    ? `${concluidas} de ${itens.length} tarefas concluídas (${porcentagem}%)`
+    : "0 de 0 tarefas concluídas";
   barraPreenchida.style.width = `${porcentagem}%`;
   barraProgresso.setAttribute("aria-valuenow", porcentagem);
   let visiveis = 0;
