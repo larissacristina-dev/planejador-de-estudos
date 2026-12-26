@@ -3,6 +3,8 @@
 Aplicação web para organizar matérias e tarefas de estudo, acompanhar o que já
 foi concluído e visualizar o progresso.
 
+**Acesse o projeto:** https://larissacristina-dev.github.io/planejador-de-estudos/
+
 ## Funcionalidades
 
 - Adicionar tarefas informando a matéria e o que será estudado
