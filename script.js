@@ -9,6 +9,17 @@ const barraPreenchida = document.querySelector("#barra-preenchida");
 const botoesFiltro = document.querySelectorAll(".filtro");
 let filtroAtual = "todas";
 
+const CHAVE = "planejador-de-estudos-tarefas";
+
+function salvar() {
+  const tarefas = [...listaTarefas.children].map(item => ({
+    materia: item.dataset.materia,
+    tarefa: item.dataset.tarefa,
+    concluida: item.querySelector("input[type=checkbox]").checked,
+  }));
+  try { localStorage.setItem(CHAVE, JSON.stringify(tarefas)); } catch (e) { /* navegador sem espaço/permissão: a lista continua funcionando na tela */ }
+}
+
 function atualizar() {
   const itens = [...listaTarefas.children];
   const concluidas = itens.filter(i => i.querySelector("input[type=checkbox]").checked).length;
@@ -31,25 +42,17 @@ function atualizar() {
     : "Nenhuma tarefa por aqui ainda.";
 }
 
-botoesFiltro.forEach(botao => botao.addEventListener("click", () => {
-  filtroAtual = botao.dataset.filtro;
-  botoesFiltro.forEach(b => { b.classList.toggle("ativo", b === botao); b.setAttribute("aria-pressed", b === botao); });
-  atualizar();
-}));
-
-formulario.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  const materia = campoMateria.value.trim();
-  const tarefa = campoTarefa.value.trim();
-  if (!materia) { campoMateria.focus(); return; }
-  if (!tarefa) { campoTarefa.focus(); return; }
-
+function criarItem(materia, tarefa, concluida = false) {
   const item = document.createElement("li");
   item.className = "tarefa";
+  item.dataset.materia = materia;
+  item.dataset.tarefa = tarefa;
+  if (concluida) item.classList.add("concluida");
   const rotulo = document.createElement("label");
   rotulo.className = "tarefa-texto";
   const caixa = document.createElement("input");
   caixa.type = "checkbox";
+  caixa.checked = concluida;
   caixa.setAttribute("aria-label", `Marcar como concluída: ${materia} — ${tarefa}`);
   const texto = document.createElement("span");
   const titulo = document.createElement("strong");
@@ -63,13 +66,37 @@ formulario.addEventListener("submit", (evento) => {
   apagar.textContent = "Apagar";
   apagar.setAttribute("aria-label", `Apagar tarefa: ${materia} — ${tarefa}`);
 
-  caixa.addEventListener("change", () => { item.classList.toggle("concluida", caixa.checked); atualizar(); });
-  apagar.addEventListener("click", () => { item.remove(); atualizar(); campoTarefa.focus(); });
+  caixa.addEventListener("change", () => { item.classList.toggle("concluida", caixa.checked); atualizar(); salvar(); });
+  apagar.addEventListener("click", () => { item.remove(); atualizar(); salvar(); campoTarefa.focus(); });
 
   item.append(rotulo, apagar);
   listaTarefas.append(item);
+}
+
+botoesFiltro.forEach(botao => botao.addEventListener("click", () => {
+  filtroAtual = botao.dataset.filtro;
+  botoesFiltro.forEach(b => { b.classList.toggle("ativo", b === botao); b.setAttribute("aria-pressed", b === botao); });
   atualizar();
+}));
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const materia = campoMateria.value.trim();
+  const tarefa = campoTarefa.value.trim();
+  if (!materia) { campoMateria.focus(); return; }
+  if (!tarefa) { campoTarefa.focus(); return; }
+  criarItem(materia, tarefa);
+  atualizar();
+  salvar();
   campoTarefa.value = "";
   campoTarefa.focus();
 });
+
+// Ao abrir a página, traz de volta as tarefas salvas neste navegador.
+try {
+  const salvas = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+  if (Array.isArray(salvas)) {
+    salvas.forEach(t => { if (t && t.materia && t.tarefa) criarItem(String(t.materia), String(t.tarefa), Boolean(t.concluida)); });
+  }
+} catch (e) { /* dado salvo inválido: começa com a lista vazia */ }
 atualizar();
